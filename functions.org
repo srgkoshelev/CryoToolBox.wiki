@@ -1,5 +1,6 @@
+#+PROPERTY: header-args :tangle yes
 This is a stub for a description.
-#+begin_src python :tangle yes
+#+begin_src python 
 from math import log, log10
 from . import logger
 from . import ureg, Q_
