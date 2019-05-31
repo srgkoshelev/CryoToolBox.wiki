@@ -1,5 +1,5 @@
 This is a stub for a description.
-#+begin_src python
+#+begin_src python :tangle yes
 from math import log, log10
 from . import logger
 from . import ureg, Q_
