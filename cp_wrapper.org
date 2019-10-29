@@ -125,7 +125,9 @@ Defining CoolProp constant and units for inputs and outputs.
   }
 #+end_src
 
-Defining a wrapper class. Original CoolProp instance is contained as an attributed. Methods work as wrappers for AbstractState methods with the exception of several custom (and useful) methods. To enforce consistency between inputs and outputs some methods are renamed.
+Defining a wrapper class. Original CoolProp instance is contained as an attributed. 
+
+Methods work as wrappers for AbstractState methods with the exception of several custom (and useful) methods. To enforce consistency between inputs and outputs some methods are renamed.
 #+begin_src python
   class ThermState:
       def __init__(self, fluid, backend="HEOS"):
