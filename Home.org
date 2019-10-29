@@ -3,5 +3,3 @@ Welcome to the heat_transfer wiki!
 This wiki will describe inner workings of the heat_transfer module with more elaboration that can be achieved with comments and docstrings.
 * File list:
  - [[functions.py]]
- - [[test.py]]
- - [[test.py.org]]
