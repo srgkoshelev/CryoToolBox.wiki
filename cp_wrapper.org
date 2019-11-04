@@ -364,7 +364,7 @@ Methods work as wrappers for AbstractState methods with the exception of several
           """
           k_ = self.gamma
           C = 520*(k_*(2/(k_+1))**((k_+1)/(k_-1)))**0.5*ureg(
-              'lb/(hr*lbf)*(degR)^0.5')
+              'lb/(hr*lbf)*(mol*degR/g)^0.5')
           return C
 
       @property
