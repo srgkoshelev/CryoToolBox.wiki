@@ -200,8 +200,6 @@
           return f'NPS {self.D}" SCH {self.SCH}'
 #+end_src
 
-#+RESULTS:
-
 #+begin_src python
   #' Other Pipe elements are based on Pipe class and only specify the difference in regards to parent class.
   class VJ_Pipe(Pipe):
@@ -445,7 +443,9 @@
               self._K = (1-self._beta**2)**2 #Crane TP-410 A-26, Formula 4 for K1 (smaller dia)
           else:
               logger.error(f'Theta cannot be greater than {180*ureg.deg} (sudden contraction): {theta}')
+#+end_src
 
+#+begin_src python
   #' Piping is modeled as a list of Pipe objects with given conditions at the beginning. Implemented methods allow to calculate pressure drop for given mass flow rate or mass flow rate for given pressure drop using lumped Darcy equation. All flow coefficients K are converted to the same base and added together to calculate single K value for the whole piping. This K value is used with Darcy equation to calculate pressure drop or mass flow. 
   class Piping (list):
       '''
@@ -711,8 +711,6 @@
 
 Branch and closure reinforcement calculation per B31.3 304.3.3.
 #+begin_src python
-
-
   def half_width(d_1, T_b, T_h, c, D_h):
       """
       Calculate 'half width' of reinforcement zone per B31.3 304.3.3.
