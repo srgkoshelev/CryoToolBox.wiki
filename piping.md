@@ -286,12 +286,14 @@ equations is Crane TP-410.
         
           - BranchPipe (:obj:`Pipe`)  
             Branch pipe/tube instance with S, E, W, Y properties defined
-            P (:obj:`pint.Quantity` {length: -1, mass: 1, time: -2})
-            Design pressure beta (:obj:`pint.Quantity` {dimensionless})
+          - P (:obj:`pint.Quantity` {length: -1, mass: 1, time: -2})  
+            Design pressure
+          - beta (:obj:`pint.Quantity` {dimensionless})  
             Smaller angle between axes of branch and run d\_1
             (:obj:`pint.Quantity` {length: 1})
             Effective length removed from pipe at branch (opening for
-            branch) T\_r (:obj:`pint.Quantity` {length: 1})
+            branch)
+          - T\_r (:obj:`pint.Quantity` {length: 1})  
             Minimum thickness of reinforcing ring
     
       - `check_material_defined(self)`  
