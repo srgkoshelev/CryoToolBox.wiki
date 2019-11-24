@@ -1,5 +1,10 @@
 # Module heat\_transfer.piping
 
+Utilities for hydraulics calculations.
+
+Contains functions for hydrodynamic calculations. The main source of the
+equations is Crane TP-410.
+
 ## Functions
 
   - `Cv_to_K(Cv, ID)`  
@@ -38,25 +43,67 @@
 
 ## Classes
 
+  - `AbstractElbow(R_D, N, angle)`  
+    Abstract Elbow class. **init** method is abstract to avoid
+    instantiation of this class. method K defines flow resistance
+    calculation. R\_D: elbow radius/diameter ratio N: number of elbows
+    in the pipeline (to be used with lumped Darcy equation)
+    
+    ### Ancestors (in MRO)
+    
+      - abc.ABC
+    
+    ### Descendants
+    
+      - heat\_transfer.piping.PipeElbow
+      - heat\_transfer.piping.TubeElbow
+    
+    ### Instance variables
+    
+      - `K`  
+        Pressure drop in an elbow fitting. Based on Handbook of
+        Hydraulic Resistance by I.E. Idelchik.
+
+  - `AbstractTee(direction)`  
+    Abstract Tee class. **init** method is abstract to avoid
+    instantiation of this class. method K defines flow resistance
+    calculation.
+    
+    ### Ancestors (in MRO)
+    
+      - abc.ABC
+    
+    ### Descendants
+    
+      - heat\_transfer.piping.PipeTee
+      - heat\_transfer.piping.TubeTee
+    
+    ### Instance variables
+    
+    `K` :
+
   - `Conic_Orifice(D, ID)`  
     Conic orifice
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
       - heat\_transfer.piping.Orifice
       - heat\_transfer.piping.Pipe
 
-  - `Contraction(ID1, ID2, theta=<Quantity(180, 'degree')>)`  
+  - `Contraction(Pipe1, Pipe2, theta=<Quantity(180, 'degree')>)`  
     Sudden and gradual contraction based on Crane TP-410.
     
-    ID1: upstream pipe ID ID2: downstream pipe ID theta: contraction
-    angle
+    Pipe1: upstream pipe Pipe2: downstream pipe theta: contraction angle
     
     ### Ancestors (in MRO)
     
@@ -65,42 +112,24 @@
   - `Corrugated_Pipe(D, L=<Quantity(0, 'meter')>)`  
     Corrugated pipe class.
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
       - heat\_transfer.piping.Pipe
 
-  - `Elbow(D_nom, SCH=40, R_D=1.5, N=1, angle=<Quantity(90,
-    'degree')>)`  
-    NPS elbow. R\_D: elbow radius/diameter ratio N: number of elbows in
-    the pipeline (to be used with lumped Darcy equation)
-    
-    Initiate instance of the Pipe class.
-    
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
-    
-    ### Ancestors (in MRO)
-    
-      - heat\_transfer.piping.Pipe
-    
-    ### Instance variables
-    
-      - `K`  
-        Pressure drop in an elbow fitting. Based on Handbook of
-        Hydraulic Resistance by I.E. Idelchik.
-
-  - `Enlargement(ID1, ID2, theta=<Quantity(180, 'degree')>)`  
+  - `Enlargement(Pipe1, Pipe2, theta=<Quantity(180, 'degree')>)`  
     Sudden and gradual enlargement based on Crane TP-410.
     
-    ID1: upstream pipe ID ID2: downstream pipe ID theta: contraction
-    angle
+    Pipe1: upstream pipe Pipe2: downstream pipe theta: contraction angle
     
     ### Ancestors (in MRO)
     
@@ -109,11 +138,15 @@
   - `Entrance(ID)`  
     Pipe entrance, flush, sharp edged.
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
@@ -122,11 +155,15 @@
   - `Exit(ID)`  
     Pipe exit, projecting or sharp-edged, or rounded.
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
@@ -135,11 +172,15 @@
   - `Globe_valve(D)`  
     Globe valve.
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
@@ -148,11 +189,15 @@
   - `Orifice(ID)`  
     Square-edged orifice plate
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
@@ -182,11 +227,20 @@
     'millimeter')>)`  
     NPS pipe class.
     
-    Initiate instance of the Pipe class.
+    Pipe objects represent actual parts of the pipeline. The Pipe object
+    will contain information such as OD, ID, wall thickness, and can be
+    used to calculate flow coefficient K that is used for flow
+    calculations.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    Generate Pipe object.
+    
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Descendants
     
@@ -196,7 +250,7 @@
       - heat\_transfer.piping.Exit
       - heat\_transfer.piping.Orifice
       - heat\_transfer.piping.Tube
-      - heat\_transfer.piping.Elbow
+      - heat\_transfer.piping.PipeElbow
       - heat\_transfer.piping.PipeTee
       - heat\_transfer.piping.Valve
       - heat\_transfer.piping.Globe\_valve
@@ -206,81 +260,122 @@
     
     ### Instance variables
     
-      - `Area`  
-        Calculate cross sectional area of pipe.
-        
-        :returns: pipe cross section area
-    
       - `ID`  
-        Return ID of the Pipe based on NPS table.
-        
-        :returns: pipe ID in unit of length
-    
+        :obj:`pint.Quantity` {length: 1}: ID of the Pipe based on NPS
+        table.
       - `K`  
-        Calculate resistance coefficient for the Pipe element.
-        
-        :returns: resistance coefficient
-    
+        :obj:`pint.Quantity` {length: 1}: Resistance coefficient.
       - `OD`  
-        Return OD of the Pipe based on NPS table.
-        
-        :returns: pipe OD in unit of length
-    
+        :obj:`pint.Quantity` {length: 1}: Pipe OD based on NPS table.
+      - `area`  
+        :obj:`pint.Quantity` {length: 2}: Cross sectional area of pipe.
+      - `volume`  
+        :obj:`pint.Quantity` {length: 3}: Pipe inner volume.
       - `wall`  
-        Return wall thickness of Pipe based on NPS table.
-        
-        :returns: pipe wall in unit of length
+        :obj:`pint.Quantity` {length: 1}: Wall thickness of Pipe based
+        on NPS table.
     
     ### Methods
     
       - `branch_reinforcement(self, BranchPipe, P, beta=<Quantity(90,
         'degree')>, d_1=None, T_r=<Quantity(0, 'inch')>)`  
         Calculate branch reinforcement status for given BranchPipe and
-        reinforcing ring thickness, Tr. :BranchPipe: Branch pipe/tube
-        instance with S, E, W, Y properties defined :P: Design pressure
-        :beta: Smaller angle between axes of branch and run :d\_1:
-        Effective length removed from pipe at branch (opening for
-        branch) :T\_r: Minimum thickness of reinforcing ring
+        reinforcing ring thickness, Tr.
+        
+        ## Parameters
+        
+        BranchPipe : :obj:`Pipe` Branch pipe/tube instance with S, E, W,
+        Y properties defined P : :obj:`pint.Quantity` {length: -1, mass:
+        1, time: -2} Design pressure beta : :obj:`pint.Quantity`
+        {dimensionless} Smaller angle between axes of branch and run
+        d\_1 : :obj:`pint.Quantity` {length: 1} Effective length removed
+        from pipe at branch (opening for branch) T\_r :
+        :obj:`pint.Quantity` {length: 1} Minimum thickness of
+        reinforcing ring
     
       - `check_material_defined(self)`  
-        Check whether instance has following material properties
-        defined: :S: Stress value for pipe material :E: Quality factor
-        from Table A-1A or A-1B :W: Weld joint strength reduction factor
-        in accordance with 302.3.5 (e) :Y: coefficient from Table
-        304.1.1
+        Check whether following properties S, E, W, Y for stress
+        calculations are defined.
+        
+          - S: Stress value for pipe material
+          - E: Quality factor from Table A-1A or A-1B
+          - W: Weld joint strength reduction factor in accordance with
+            302.3.5 (e)
+          - Y: coefficient from Table 304.1.1
     
       - `f_T(self)`  
         Calculate Darcy friction factor for complete turbulence for
-        clean steel pipe. Fitted logarithmic function to data from A-25.
+        clean steel pipe.
         
-        :returns: Darcy friction factor
+        Fitted logarithmic function to data from A-25.
+        
+        ## Returns
+        
+        :obj:`pint.Quantity` {dimensionless} Darcy friction factor.
     
       - `pressure_design_thick(self, P_int, P_ext=<Quantity(0,
         'pound_force_per_square_inch_gauge')>)`  
         Calculate pressure design thickness for given pressure and pipe
-        material. Based on B31.3 304.1. :P: internal design pressure,
-        gauge
+        material.
+        
+        Based on B31.3 304.1.
+        
+        ## Parameters
+        
+        P\_int : obj:`pint.Quantity` {length: -1, mass: 1, time: -2}
+        Internal pressure, absolute P\_ext : obj:`pint.Quantity`
+        {length: -1, mass: 1, time: -2} External pressure, absolute
+        
+        ## Returns
+        
+        :obj:`pint.Quantity` {length: 1} Minimum required wall
+        thickness.
     
       - `update(self, **kwargs)`  
         Add attributes, e.g. material stress or weld joint strength to
         the pipe.
+        
+        ## Parameters
+        
+        \*\*kwargs Parameters of the pipe, e.g. S=Q\_(‘16700 psi’),
+        Y=0.4.
+
+  - `PipeElbow(D_nom, SCH=40, R_D=1.5, N=1, angle=<Quantity(90,
+    'degree')>)`  
+    NPS Tee fitting.
+    
+    ### Ancestors (in MRO)
+    
+      - heat\_transfer.piping.AbstractElbow
+      - abc.ABC
+      - heat\_transfer.piping.Pipe
 
   - `PipeTee(D_nom, SCH=40, direction='thru')`  
     NPS Tee fitting.
     
     ### Ancestors (in MRO)
     
-      - heat\_transfer.piping.Tee
+      - heat\_transfer.piping.AbstractTee
       - abc.ABC
       - heat\_transfer.piping.Pipe
 
   - `Piping(Fluid, Pipes=[])`  
     Piping system defined by initial conditions and structure of pipe
-    elements.
+    elements. Piping is modeled as a list of Pipe objects with given
+    conditions at the beginning. Implemented methods allow to calculate
+    pressure drop for given mass flow rate or mass flow rate for given
+    pressure drop using lumped Darcy equation. All flow coefficients K
+    are converted to the same base and added together to calculate
+    single K value for the whole piping. This K value is used with Darcy
+    equation to calculate pressure drop or mass flow.
     
     ### Ancestors (in MRO)
     
       - builtins.list
+    
+    ### Instance variables
+    
+    `volume` :
     
     ### Methods
     
@@ -310,33 +405,19 @@
         at the beginning of piping. Simple solution using Darcy equation
         is used.
 
-  - `Tee(direction)`  
-    Abstract Tee class. **init** method is abstract to avoid
-    instantiation of this class. method K defines flow resistance
-    calculation.
-    
-    ### Ancestors (in MRO)
-    
-      - abc.ABC
-    
-    ### Descendants
-    
-      - heat\_transfer.piping.PipeTee
-      - heat\_transfer.piping.TubeTee
-    
-    ### Instance variables
-    
-    `K` :
-
   - `Tube(OD, wall=<Quantity(0, 'meter')>, L=<Quantity(0, 'meter')>,
     c=<Quantity(0, 'meter')>)`  
     Tube, requires OD and wall thickness specified
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
@@ -344,14 +425,26 @@
     
     ### Descendants
     
+      - heat\_transfer.piping.TubeElbow
       - heat\_transfer.piping.TubeTee
+
+  - `TubeElbow(OD, wall, R_D=1.5, N=1, angle=<Quantity(90,
+    'degree')>)`  
+    NPS Tee fitting.
+    
+    ### Ancestors (in MRO)
+    
+      - heat\_transfer.piping.AbstractElbow
+      - abc.ABC
+      - heat\_transfer.piping.Tube
+      - heat\_transfer.piping.Pipe
 
   - `TubeTee(OD, wall, direction='thru')`  
     Tee fitting based.
     
     ### Ancestors (in MRO)
     
-      - heat\_transfer.piping.Tee
+      - heat\_transfer.piping.AbstractTee
       - abc.ABC
       - heat\_transfer.piping.Tube
       - heat\_transfer.piping.Pipe
@@ -359,11 +452,15 @@
   - `VJ_Pipe(D_nom, SCH, L, VJ_D, VJ_SCH=5)`  
     Vacuum jacketed pipe.
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
@@ -372,11 +469,15 @@
   - `V_Cone(D, beta, Cf, SCH=40)`  
     McCrometer V-Cone flowmeter.
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     
@@ -385,11 +486,15 @@
   - `Valve(ID, Cv)`  
     Generic valve with known Cv.
     
-    Initiate instance of the Pipe class.
+    Generate Pipe object.
     
-    :D\_nom: nominal diameter of piping; can be dimensionless or having
-    a unit :SCH: pip schedule :L: pipe length :c: sum of the mechanical
-    allowances plus corrosion and erosion allowances :returns: None
+    ## Parameters
+    
+    D\_nom : int or :obj:`Quantity` Nominal diameter of piping; can be
+    dimensionless or having a unit of length. SCH : int Pipe schedule.
+    Default value is SCH 40 (STD). L : :obj:`Quantity` Pipe length c :
+    :obj:`Quantity` Sum of the mechanical allowances plus corrosion and
+    erosion allowances. Should have unit of length.
     
     ### Ancestors (in MRO)
     

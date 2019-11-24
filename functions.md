@@ -72,6 +72,10 @@
     :k: thermal conductivity of the solid :rho: density of the solid :C:
     specific heat capacity :returns: thermal diffusivity
 
+  - `blast_radius(E_stored)`  
+    Calculate maximum distance for debris, eardrum rupture and lung
+    damage based on PNNL paper.
+
   - `from_scfma(Q_air, Fluid)`  
     Convert volumetric air flow rate into equivalent mass flow of
     specified fluid. Flow through a relief device with invariant
@@ -116,6 +120,9 @@
     sides :N\_baffles: number of baffles :returns: dict: :q0: heat load
     without any baffles :q\_baffle: heat load with the baffles :eta:
     effectiveness of the baffles
+
+  - `stored_energy(Piping)`  
+    Calculate stored energy in piping using Baker equation.
 
   - `theta_heat(Fluid, step=0.01)`  
     Calculate latent heat/specific heat input and temperature for flow
