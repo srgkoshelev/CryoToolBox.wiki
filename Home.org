@@ -1,9 +1,0 @@
-* Introduction
-Welcome to the heat_transfer wiki!
-This wiki will describe inner workings of the heat_transfer module with more elaboration that can be achieved with comments and docstrings.
-* File list:
- - [[__init__]] :: Module initialization
- - [[cp_wrapper]] :: CoolProp wrapper and unit handling
- - [[functions]] :: Basic thermodynamic functions
- - [[piping]] :: Piping and hydraulics functions
- 
